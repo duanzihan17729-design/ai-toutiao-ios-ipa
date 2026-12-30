@@ -16,7 +16,7 @@ on:
 
         required: false
 
-        default: '1.0.3'
+        default: '1.0.4'
 
 jobs:
 
@@ -65,6 +65,24 @@ jobs:
           npx cap add ios
 
           npx cap sync ios
+
+      - name: 注入品牌 LOGO AppIcon（iPhone / iPad 全尺寸）
+
+        run: |
+
+          ICON_DIR=ios/App/App/Assets.xcassets/AppIcon.appiconset
+
+          test -d "$ICON_DIR"
+
+          test -f ../ios-assets/AppIcon.appiconset/Contents.json
+
+          rm -f "$ICON_DIR"/*.png "$ICON_DIR"/Contents.json
+
+          cp -R ../ios-assets/AppIcon.appiconset/. "$ICON_DIR"/
+
+          test -f "$ICON_DIR/AppIcon-1024.png"
+
+          echo "AppIcon 已替换为品牌红底白色斜体 AI 方标（18 个尺寸）"
 
       - name: 编译未签名 IPA（不签名，避免任何证书前置）
 
