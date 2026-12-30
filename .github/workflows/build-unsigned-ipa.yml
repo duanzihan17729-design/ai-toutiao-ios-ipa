@@ -72,7 +72,15 @@ jobs:
 
         run: |
 
-          ICON_DIR=ios/App/App/Assets.xcassets/AppIcon.appiconset
+          # Capacitor 8 生成的 iOS 工程目录层级可能与旧版不同，动态定位 AppIcon.appiconset。
+
+          find ios -maxdepth 6 -type d | head -40
+
+          ICON_DIR=$(find ios -type d -name 'AppIcon.appiconset' | head -1)
+
+          echo "ICON_DIR=$ICON_DIR"
+
+          test -n "$ICON_DIR"
 
           test -d "$ICON_DIR"
 
