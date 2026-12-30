@@ -116,6 +116,26 @@ GitHub 仓库通过网页会话提交，二进制上传通道不稳定，故由 
 
 
 
+### 2026-12-30 17:36 runner 容量排障（run #1~#3）
+
+`run #52708425238`（macos-15 arm64）、`#52713042793`、`#52720131433`（macos-15-intel）连续三次
+
+结论均为 Failure / 约 15 分钟 / **零执行步骤日志**，Annotations 为
+
+「The job was not acquired by Runner of type hosted even after multiple attempts」+「Internal server error」；
+
+GitHub Status 当日 Actions 为 Normal，官方文档确认 `macos-15-intel` 是公开仓库免费标准标签
+
+（macOS 15 / Intel / 4 CPU / 14GB），免费计划 macOS 并发上限 5。故属托管 macOS 容量/额度，
+
+**改脚本无效**，可行手段只有换镜像池、错峰重试或使用自备 macOS。
+
+本版把 `runs-on` 改为 **`macos-26-intel`**（同为免费标准 Intel 标签，较新镜像池）触发 run #4。
+
+若仍失败：等待数小时后手动重跑、或换 `macos-15`（arm64）错峰重试；连续重跑不会改善容量，请勿高频连点。
+
+
+
 ## 版本契约
 
 IPA 内前端由 `build_apk_web.py` 生成，版本号与 `ai-toutiao-app/version.json` 同源；
