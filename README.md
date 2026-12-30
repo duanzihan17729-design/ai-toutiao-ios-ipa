@@ -140,13 +140,17 @@ GitHub Status 当日 Actions 为 Normal，官方文档确认 `macos-15-intel` �
 
 `run #52722994795` 在 3 分 27 秒拿到 runner、job 执行 38s 后失败，说明换池有效。失败步骤是
 
-「注入品牌 LOGO AppIcon」：原始日志首条命令 `test -d "ios/App/App/Assets.xcassets/AppIcon.appiconset"`
+「注入品牌 LOGO AppIcon」exit 1 且无报错文本（静默 `test`）。核查 `@capacitor/cli/assets/ios-spm-template.tar.gz`
 
-即 exit 1，即 **Capacitor 8 的 Xcode 工程里 AppIcon 目录路径与旧版假设不同**（与图标分卷、前端、版本号无关）。
+发现模板自带 `App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png`，
 
-修正：改由 `find ios -type d -name 'AppIcon.appiconset' | head -1` 动态定位，并打印 `ios` 目录树便于排障；
+注入 18 个品牌 PNG 后目录里是 **19 个 PNG**，末条 `test "$(ls ... | wc -l)" = "18"` 静默失败；
 
-解码、注入、18 个 PNG 校验逻辑不变。后续若编译步骤再暴露 Xcode 路径差异，同样以实际目录树为准。
+前端 `www`、版本号、base64 分卷（`cat` + `openssl base64 -d -A` 本地实测得到 65,483 B / 19 文件 zip）均正常。
+
+修正：改用 `find ios -type d -name 'AppIcon.appiconset'` 动态定位 + 打印目录树，注入前 `rm -f "$ICON_DIR"/*.png`
+
+清掉模板自带图，并打印注入后 PNG 数量再校验 18。后续若编译步骤再暴露 Xcode 路径差异，同样以实际目录树为准。
 
 
 
