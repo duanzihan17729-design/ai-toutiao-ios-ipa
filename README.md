@@ -34,7 +34,11 @@
 
 │   └── www/index.html                        ← 已由本地 build_apk_web.py 生成，随仓库提交
 
-├── ios-assets/AppIcon.appiconset/            ← 品牌 LOGO 图标集（Contents.json + 18 个 PNG）
+├── ios-assets/
+
+│   ├── AppIcon.appiconset/Contents.json      ← Xcode 图标清单（18 个尺寸）
+
+│   └── icons.b64.1 ~ icons.b64.4            ← 18 个 PNG 的 zip 文本分卷（CI 解码注入）
 
 └── README.md
 
@@ -92,7 +96,7 @@
 
 
 
-### 2026-12-30 16:55 品牌图标统一（v1.0.4）
+### 2026-12-30 17:15 品牌图标统一（v1.0.4）
 
 用户要求「安装到手机的所有 APP 显示的 ICON 都必须是品牌 LOGO」。口径取 v1.12 设计稿最终定稿：
 
@@ -100,9 +104,15 @@
 
 `ios-assets/AppIcon.appiconset/`（18 个 iPhone/iPad 尺寸，无 alpha，iOS 由系统裁圆角）与
 
-Android 全密度 mipmap / adaptive icon / splash。workflow 在 `npx cap sync ios` 后注入图标目录再编译，
+Android 全密度 mipmap / adaptive icon / splash。
 
-故 IPA 桌面图标与 Android APK 一致，均为品牌 LOGO。
+GitHub 仓库通过网页会话提交，二进制上传通道不稳定，故由 `build_icon_b64.py` 把 19 个图标文件
+
+打成 zip 后编码为 4 个单行 base64 文本分卷 `icons.b64.1~4`；workflow 在 `npx cap sync ios` 后
+
+用 `openssl base64 -d -A` + `unzip` 注入 Xcode 图标目录再编译，故 IPA 桌面图标与 Android APK
+
+一致，均为品牌 LOGO。本地生成顺序：`build_brand_icons.py` → `build_icon_b64.py` → `build_ipa_delivery.py` → `build_ipa_repo_zip.py`。
 
 
 
