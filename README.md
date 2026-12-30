@@ -150,7 +150,23 @@ GitHub Status 当日 Actions 为 Normal，官方文档确认 `macos-15-intel` �
 
 修正：改用 `find ios -type d -name 'AppIcon.appiconset'` 动态定位 + 打印目录树，注入前 `rm -f "$ICON_DIR"/*.png`
 
-清掉模板自带图，并打印注入后 PNG 数量再校验 18。后续若编译步骤再暴露 Xcode 路径差异，同样以实际目录树为准。
+清掉模板自带图，并打印注入后 PNG 数量再校验 18。
+
+
+
+### 2026-12-30 18:28 编译步骤 xcworkspace 假设修正（run #7）
+
+`run #52730133038` 再次 4m16s 拿到 runner，注入图标步骤**已通过**，编译步骤 exit 66：
+
+原始日志 `xcodebuild: error: 'App.xcworkspace' does not exist.`。核查模板确认 Capacitor 8 默认
+
+`ios-spm-template.tar.gz` 只有 `App/App.xcodeproj` 与本地 `App/CapApp-SPM/Package.swift`（无远程拉包），
+
+`-workspace App.xcworkspace` 是 CocoaPods 模板 `ios-pods-template.tar.gz` 的口径。
+
+故编译命令改为 `xcodebuild -project App.xcodeproj -scheme App`，其余参数（Release / iphoneos /
+
+derivedDataPath / 免签名 / Payload 打包）不变。
 
 
 
