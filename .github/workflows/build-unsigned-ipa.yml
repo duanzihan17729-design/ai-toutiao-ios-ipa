@@ -74,13 +74,15 @@ jobs:
 
           test -d "$ICON_DIR"
 
-          test -f ../ios-assets/AppIcon.appiconset/Contents.json
+          cat ../ios-assets/icons.b64.1 ../ios-assets/icons.b64.2 ../ios-assets/icons.b64.3 ../ios-assets/icons.b64.4 > /tmp/aitoutiao-icons.b64
 
-          rm -f "$ICON_DIR"/*.png "$ICON_DIR"/Contents.json
+          openssl base64 -d -A -in /tmp/aitoutiao-icons.b64 -out /tmp/aitoutiao-icons.zip
 
-          cp -R ../ios-assets/AppIcon.appiconset/. "$ICON_DIR"/
+          unzip -q -o /tmp/aitoutiao-icons.zip -d "$ICON_DIR"
 
           test -f "$ICON_DIR/AppIcon-1024.png"
+
+          test "$(ls "$ICON_DIR"/*.png | wc -l | tr -d ' ')" = "18"
 
           echo "AppIcon 已替换为品牌红底白色斜体 AI 方标（18 个尺寸）"
 
