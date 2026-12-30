@@ -110,7 +110,9 @@ jobs:
 
         run: |
 
-          xcodebuild -workspace App.xcworkspace -scheme App \
+          # Capacitor 8 默认 ios-spm-template 只生成 App.xcodeproj（本地 CapApp-SPM 包），没有 App.xcworkspace。
+
+          xcodebuild -project App.xcodeproj -scheme App \
 
             -configuration Release -sdk iphoneos \
 
