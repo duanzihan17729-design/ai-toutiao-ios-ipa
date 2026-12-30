@@ -136,6 +136,20 @@ GitHub Status 当日 Actions 为 Normal，官方文档确认 `macos-15-intel` �
 
 
 
+### 2026-12-30 17:43 首次拿到 runner 后的真实步骤失败（run #4）
+
+`run #52722994795` 在 3 分 27 秒拿到 runner、job 执行 38s 后失败，说明换池有效。失败步骤是
+
+「注入品牌 LOGO AppIcon」：原始日志首条命令 `test -d "ios/App/App/Assets.xcassets/AppIcon.appiconset"`
+
+即 exit 1，即 **Capacitor 8 的 Xcode 工程里 AppIcon 目录路径与旧版假设不同**（与图标分卷、前端、版本号无关）。
+
+修正：改由 `find ios -type d -name 'AppIcon.appiconset' | head -1` 动态定位，并打印 `ios` 目录树便于排障；
+
+解码、注入、18 个 PNG 校验逻辑不变。后续若编译步骤再暴露 Xcode 路径差异，同样以实际目录树为准。
+
+
+
 ## 版本契约
 
 IPA 内前端由 `build_apk_web.py` 生成，版本号与 `ai-toutiao-app/version.json` 同源；
