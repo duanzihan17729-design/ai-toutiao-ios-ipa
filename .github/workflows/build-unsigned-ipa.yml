@@ -22,11 +22,13 @@ jobs:
 
   build:
 
-    # 2026-12-30 16:30：首个 run 因 macOS arm64 容量未拿到 runner 失败，
+    # 2026-12-30 16:30：首个 run 因 macOS arm64 容量未拿到 runner 失败，改用 Intel 标签。
 
-    # 改用 Intel 标准 runner 标签避开提示中的 arm64 队列（公开仓库仍免费）。
+    # 17:36：run #2 / #3 仍以「The job was not acquired by Runner of type hosted」失败（15m 级排队、零执行步骤），
 
-    runs-on: macos-15-intel
+    # 属 GitHub 托管 macOS 容量/额度，不是 workflow 逻辑问题；换用较新的 Intel 镜像池 macos-26-intel 再试（公开仓库仍免费）。
+
+    runs-on: macos-26-intel
 
     timeout-minutes: 45
 
