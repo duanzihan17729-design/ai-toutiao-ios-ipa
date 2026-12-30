@@ -236,6 +236,22 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
 .detailbar .acts b{font-size:11px;font-weight:700}
 
+/* v1.0.4 评论面板（沿用 v1.12 设计 token：白底细线框 / 胶囊输入 / 品牌红按钮） */
+
+.cmpanel{margin:10px 14px}
+
+.cmpanel .cmhd{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:800;margin:2px 0 8px}
+
+.cmbar{display:flex;gap:6px;align-items:center;margin:8px 0}
+
+.cmbar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:12px;background:#fff;color:var(--blk)}
+
+.cmrow{background:#fff;border:1px solid var(--line);border-radius:3px;padding:9px 11px;margin:8px 0}
+
+.cmrow .h{display:flex;gap:8px;align-items:center;margin-bottom:4px}
+
+.cmrow .cmdel{margin-left:auto;font-size:11px;color:var(--gray)}
+
 /* 低清视频内嵌（v1.0.2 VideoPlayer 契约，材质沿用 cslide 黑底） */
 
 .vplayer{margin:10px 14px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:var(--blk)}
@@ -304,19 +320,19 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
   <div id="favlist"></div>
 
-  <div class="panel"><div class="kv"><b>版本</b><span>v1.0.3 (2026.12.30.2)</span><b>数据来源</b><span id="srcmode">v1.12 设计稿基准快照 + 内置离线数据</span></div></div></div>
+  <div class="panel"><div class="kv"><b>版本</b><span>v1.0.4 (2026.12.30.3)</span><b>数据来源</b><span id="srcmode">v1.12 设计稿基准快照 + 内置离线数据</span></div></div></div>
 
 
 
  <div id="v-set" class="view hide"><div class="vhead"><button class="back" onclick="go('home')">‹ 返回</button>设置</div>
 
-  <div class="panel"><b>关于AI头条</b><div class="kv" style="margin-top:10px"><b>版本号</b><span>v1.0.3 (2026.12.30.2)</span>
+  <div class="panel"><b>关于AI头条</b><div class="kv" style="margin-top:10px"><b>版本号</b><span>v1.0.4 (2026.12.30.3)</span>
 
    <b>APP 备案号</b><span id="beian">待办理（应用内显著位置标明）</span><b>版权证书号</b><span>待办理</span>
 
-   <b>评论功能</b><span>合规关闭（安全评估前置）</span></div>
+   <b>评论功能</b><span>已开放（本机离线评论）</span></div>
 
-   <div class="mini" style="margin-top:9px;line-height:1.9">AI头条是 AI 变现案例与工具信息聚合应用，每天早晚两次推送国内外 AI 与科技真实变化。内容由 AI 采集编排，按平台规则显著标注口径与抓取时间；受限平台显式标注「主站直连受限」，不与直连数据混用。<br><br><b>用户协议与隐私政策</b>：本地仅保存必要的收藏、浏览与搜索历史，不采集通讯录、位置、生物特征等敏感权限，不向第三方出售个人信息；联网模式下数据存放于您自行部署的服务端。AI 生成合成内容已在条目中标注口径。<br><br>备案号展示：<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener" style="color:var(--red)">beian.miit.gov.cn</a></div></div>
+   <div class="mini" style="margin-top:9px;line-height:1.9">AI头条是 AI 变现案例与工具信息聚合应用，每天早晚两次推送国内外 AI 与科技真实变化。内容由 AI 采集编排，按平台规则显著标注口径与抓取时间；受限平台显式标注「主站直连受限」，不与直连数据混用。<br><br><b>用户协议与隐私政策</b>：本地仅保存必要的收藏、浏览与搜索历史，不采集通讯录、位置、生物特征等敏感权限，不向第三方出售个人信息；联网模式下数据存放于您自行部署的服务端。AI 生成合成内容已在条目中标注口径。<br><br><b>评论合规说明</b>：本机离线评论仅保存在本机、不上传；公开发布跟帖服务前须完成「具有舆论属性或社会动员能力」安全评估、后台实名、先审后发、审核编辑队伍与日志留存。<br><br>备案号展示：<a href="https://beian.miit.gov.cn" target="_blank" rel="noopener" style="color:var(--red)">beian.miit.gov.cn</a></div></div>
 
   <div class="panel"><b>检查更新（在线更新）</b><div class="field"><label>服务端地址（可选，留空则离线使用）</label>
 
@@ -324,7 +340,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
    <button class="btn primary" onclick="checkUpdate()">检查更新</button><div id="upmsg"></div></div>
 
-  <div class="panel"><div class="mini">v1.0.3 (2026.12.30.2) · stable · UI/交互基准：v1.12 设计稿第 ② 节 安卓 / iOS / 鸿蒙 三端</div></div>
+  <div class="panel"><div class="mini">v1.0.4 (2026.12.30.3) · stable · UI/交互基准：v1.12 设计稿第 ② 节 安卓 / iOS / 鸿蒙 三端</div></div>
 
  </div>
 
@@ -336,7 +352,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
  <div class="bottom" id="bottom"><div class="maintab" id="maintab"></div><div class="navseg" id="navseg"></div></div>
 
- <div class="vercorner">v1.0.3 (2026.12.30.2)</div>
+ <div class="vercorner">v1.0.4 (2026.12.30.3)</div>
 
  <div id="drawer" class="hide"><div class="gmask" onclick="drawer(0)"></div><div class="gdrawer">
 
@@ -348,7 +364,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
   <a href="javascript:nav('me')">我的收藏</a><a href="javascript:nav('set')">设置 · 关于AI头条</a>
 
-  <div class="hint">v1.12 设计稿：同一设计 token，按平台原生控件微调。<br>v1.0.3 (2026.12.30.2) · stable · 评论功能待安全评估通过后开放。</div>
+  <div class="hint">v1.12 设计稿：同一设计 token，按平台原生控件微调。<br>v1.0.4 (2026.12.30.3) · stable · 评论功能已开放（本机离线评论）。</div>
 
  </div></div>
 
@@ -356,7 +372,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0
 
 <script>
 
-const SEED=[{"id": "c1", "type": "case", "title": "Kolbo.AI 月流水 $104K", "platform": "Indie Hackers", "metric": "$104K/月", "caliber": "流水（自述）", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "AI 生成儿童绘本，订阅制变现，独立开发者单人运营。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Indie Hackers", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c2", "type": "case", "title": "Bazzly 月收入 $73K", "platform": "Indie Hackers", "metric": "$73K/月", "caliber": "MRR（自述）", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "面向中小商家的 AI 客服与评价回复工具。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Indie Hackers", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c3", "type": "case", "title": "Outbid 累计 $270K", "platform": "Product Hunt", "metric": "$270K", "caliber": "累计流水", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "AI 招投标文书辅助，上线三个月数据。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c4", "type": "case", "title": "Google Flow Agent 领跑 12/26 日榜", "platform": "Product Hunt", "metric": "149 票 / 225 评论", "caliber": "当日榜首", "ts": "2026-12-26 21:00", "tag": "模型产品", "excerpt": "Product Hunt 当日榜首，评论 225 条。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c5", "type": "case", "title": "Horizon +1,295 Star", "platform": "GitHub Trending", "metric": "+1,295 ★", "caliber": "当日增量", "ts": "2026-12-28 07:00", "tag": "开源", "excerpt": "开源 AI Agent 编排框架，当日 Star 增量居前。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "GitHub Trending", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c6", "type": "case", "title": "《漂亮的恶意》270 万元", "platform": "国内案例", "metric": "270 万元", "caliber": "流水（自述）", "ts": "2026-12-28 21:00", "tag": "出海", "excerpt": "AI 短剧出海案例；同时需给出投流占比与亏损样本等反面数据。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "国内案例", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "n1", "type": "news", "title": "AI 资讯聚合与内容标注规范落地", "platform": "AI头条编辑部", "metric": "", "caliber": "", "ts": "2026-12-30 08:00", "tag": "公告", "excerpt": "本版本内容由 AI 采集编排，按平台规则显著标注；受限平台显式标注「主站直连受限」，不与直连数据混用。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "AI头条编辑部", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}], V12={"hot": [{"q": "今日热点 1 / 5", "h5": "Bazzy：30 天进账 7.3 万美元", "p": "$73K · Indie Hackers 12/25 案例研究 · 抓取 01:39"}, {"q": "今日热点 2 / 5", "h5": "Kolbo.AI：3D 艺术家转 AI 教学自述月入 10.4 万美元", "p": "$104K · Indie Hackers 12/24 案例研究 · 抓取 01:39"}, {"q": "今日热点 3 / 5", "h5": "Google Flow Agent 领跑 12/26 Product Hunt 日榜", "p": "149 · Hunted.Space · 抓取 01:39"}], "fc": [{"id": "v12-cn-1", "type": "case", "title": "AI 探店：4 张图 + 9.6 元算力", "platform": "小红书 / 澎湃 12月", "metric": "23.4万", "caliber": "制作成本口径", "ts": "2026-12-28 07:00", "tag": "AI变现", "region": "国内", "fresh": true, "excerpt": "国内案例 · 小红书/澎湃 12 月报道，4 张图与 9.6 元算力成本口径，粉丝 23.4 万、赞藏 157 万。", "note": "粉丝 · 赞藏 157 万", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "小红书", "resolution": "480p", "license": "待授权", "source": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "v12-gl-1", "type": "case", "title": "Outbid 排行榜：3 小时建成", "platform": "Indie Hackers 12/23", "metric": "$270K", "caliber": "流水口径", "ts": "2026-12-28 07:00", "tag": "AI变现", "region": "国外", "fresh": false, "excerpt": "国外案例 · Indie Hackers 12/23 案例研究，累计 $270K，91% 来自首发 12 天。", "note": "累计 · 91% 来自首发 12 天", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "license": "待授权", "source": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}]}, V='v1.0.3 (2026.12.30.2)';
+const SEED=[{"id": "c1", "type": "case", "title": "Kolbo.AI 月流水 $104K", "platform": "Indie Hackers", "metric": "$104K/月", "caliber": "流水（自述）", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "AI 生成儿童绘本，订阅制变现，独立开发者单人运营。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Indie Hackers", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c2", "type": "case", "title": "Bazzly 月收入 $73K", "platform": "Indie Hackers", "metric": "$73K/月", "caliber": "MRR（自述）", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "面向中小商家的 AI 客服与评价回复工具。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Indie Hackers", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c3", "type": "case", "title": "Outbid 累计 $270K", "platform": "Product Hunt", "metric": "$270K", "caliber": "累计流水", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "AI 招投标文书辅助，上线三个月数据。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c4", "type": "case", "title": "Google Flow Agent 领跑 12/26 日榜", "platform": "Product Hunt", "metric": "149 票 / 225 评论", "caliber": "当日榜首", "ts": "2026-12-26 21:00", "tag": "模型产品", "excerpt": "Product Hunt 当日榜首，评论 225 条。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c5", "type": "case", "title": "Horizon +1,295 Star", "platform": "GitHub Trending", "metric": "+1,295 ★", "caliber": "当日增量", "ts": "2026-12-28 07:00", "tag": "开源", "excerpt": "开源 AI Agent 编排框架，当日 Star 增量居前。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "GitHub Trending", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c6", "type": "case", "title": "《漂亮的恶意》270 万元", "platform": "国内案例", "metric": "270 万元", "caliber": "流水（自述）", "ts": "2026-12-28 21:00", "tag": "出海", "excerpt": "AI 短剧出海案例；同时需给出投流占比与亏损样本等反面数据。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "国内案例", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "n1", "type": "news", "title": "AI 资讯聚合与内容标注规范落地", "platform": "AI头条编辑部", "metric": "", "caliber": "", "ts": "2026-12-30 08:00", "tag": "公告", "excerpt": "本版本内容由 AI 采集编排，按平台规则显著标注；受限平台显式标注「主站直连受限」，不与直连数据混用。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "AI头条编辑部", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}], V12={"hot": [{"q": "今日热点 1 / 5", "h5": "Bazzy：30 天进账 7.3 万美元", "p": "$73K · Indie Hackers 12/25 案例研究 · 抓取 01:39"}, {"q": "今日热点 2 / 5", "h5": "Kolbo.AI：3D 艺术家转 AI 教学自述月入 10.4 万美元", "p": "$104K · Indie Hackers 12/24 案例研究 · 抓取 01:39"}, {"q": "今日热点 3 / 5", "h5": "Google Flow Agent 领跑 12/26 Product Hunt 日榜", "p": "149 · Hunted.Space · 抓取 01:39"}], "fc": [{"id": "v12-cn-1", "type": "case", "title": "AI 探店：4 张图 + 9.6 元算力", "platform": "小红书 / 澎湃 12月", "metric": "23.4万", "caliber": "制作成本口径", "ts": "2026-12-28 07:00", "tag": "AI变现", "region": "国内", "fresh": true, "excerpt": "国内案例 · 小红书/澎湃 12 月报道，4 张图与 9.6 元算力成本口径，粉丝 23.4 万、赞藏 157 万。", "note": "粉丝 · 赞藏 157 万", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "小红书", "resolution": "480p", "license": "待授权", "source": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "v12-gl-1", "type": "case", "title": "Outbid 排行榜：3 小时建成", "platform": "Indie Hackers 12/23", "metric": "$270K", "caliber": "流水口径", "ts": "2026-12-28 07:00", "tag": "AI变现", "region": "国外", "fresh": false, "excerpt": "国外案例 · Indie Hackers 12/23 案例研究，累计 $270K，91% 来自首发 12 天。", "note": "累计 · 91% 来自首发 12 天", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "license": "待授权", "source": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}]}, V='v1.0.4 (2026.12.30.3)';
 
 const CH=['AI变现案例','一人公司案例','痛点解决案例','AI短剧案例','AI出海案例','AI实际应用案例','AI创意案例','AI企业头条'];
 
@@ -484,7 +500,7 @@ function vplayer(i){const v=i.video;if(!v)return '';const on=!!(v.src&&v.license
 
 function openDetail(id){detail=items.find(i=>i.id===id)||null;if(!detail)return;go('detail');}
 
-function renderDetail(){const i=detail;if(!i)return;const f=fav().indexOf(i.id)>=0;
+function renderDetail(){const i=detail;if(!i)return;const ob=document.querySelector('.detailbar');if(ob)ob.remove();const f=fav().indexOf(i.id)>=0;
 
  document.getElementById('v-detail').innerHTML='<div class="vhead"><button class="back" onclick="go(\'home\')">‹ 返回</button>资讯详情</div>'+
 
@@ -512,17 +528,43 @@ function renderDetail(){const i=detail;if(!i)return;const f=fav().indexOf(i.id)>
 
    '</div></div>'+vplayer(i)+
 
-  '<div class="note">评论功能待「具有舆论属性或社会动员能力安全评估」通过后开放（ugcEnabled:false）。</div>';
+  cmtHTML(i);
 
  const bar=document.createElement('div');bar.className='detailbar';
 
- bar.innerHTML='<div class="ask" onclick="act(this,\'评论功能待安全评估通过后开放\')">说点什么…（评论合规关闭）</div>'+
+ bar.innerHTML='<div class="ask" onclick="focusCmt()">说点什么…</div>'+
 
-  '<div class="acts"><svg class="wico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><b>0</b>'+
+  '<div class="acts"><svg class="wico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><b>'+cmts(i.id).length+'</b>'+
 
   '<svg class="wico" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg><b>'+fav().length+'</b></div>';
 
  document.body.appendChild(bar);}
+
+function cmtAll(){try{return JSON.parse(localStorage.getItem('ai_cmts')||'{}')}catch(e){return {}}}
+
+function cmts(id){const a=cmtAll();return Array.isArray(a[id])?a[id]:[]}
+
+function cmtHTML(i){const l=cmts(i.id);
+
+ return '<div class="cmpanel"><div class="cmhd"><span>评论 '+l.length+'</span><span class="mini">本机离线</span></div>'+
+
+  '<div class="cmbar"><input id="cminput" maxlength="500" placeholder="说点什么…" onkeydown="if(event.key===\'Enter\')postCmt()"><button class="btn primary" onclick="postCmt()">发布</button></div>'+
+
+  '<div class="mini" style="line-height:1.8">评论仅保存在本机 localStorage，不上传；联网版由服务端先审后发。公开发布跟帖服务前须完成安全评估、后台实名、审核编辑队伍与日志留存。</div>'+
+
+  (l.length?l.map((c,k)=>'<div class="cmrow"><div class="h"><b class="mini">'+esc(c.u)+'</b><span class="mini">'+esc(c.t)+'</span><span class="cmdel" onclick="delCmt('+k+')">删除</span></div><div class="mini" style="color:var(--blk);line-height:1.8">'+esc(c.c)+'</div></div>').join(''):'<div class="note">暂无评论，来发表第一条。</div>')+'</div>';}
+
+function postCmt(){const el=document.getElementById('cminput');if(!el||!detail)return;const t=(el.value||'').trim();
+
+ if(!t){act(el,'评论不能为空');return;}if(t.length>500){act(el,'评论不得超过 500 字');return;}
+
+ const a=cmtAll(),l=cmts(detail.id);l.unshift({u:'我',c:t,t:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-').slice(5,16)});a[detail.id]=l;
+
+ localStorage.setItem('ai_cmts',JSON.stringify(a));renderDetail();}
+
+function delCmt(k){if(!detail)return;const a=cmtAll(),l=cmts(detail.id);l.splice(k,1);a[detail.id]=l;localStorage.setItem('ai_cmts',JSON.stringify(a));renderDetail();}
+
+function focusCmt(){const el=document.getElementById('cminput');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.focus();}}
 
 function act(el,msg){el.classList.toggle('on');const o=document.createElement('div');o.className='note ok';o.textContent=msg;
 
@@ -556,7 +598,7 @@ async function checkUpdate(){const s=server(),o=document.getElementById('upmsg')
 
  o.innerHTML='<div class="note">检查中…</div>';
 
- try{const r=await fetch(s+'/api/update/check?current=1.0.3');const d=await r.json();
+ try{const r=await fetch(s+'/api/update/check?current=1.0.4');const d=await r.json();
 
   o.innerHTML=d.hasUpdate?'<div class="note err">发现新版本 '+esc(d.latest)+'，请到官网下载更新包。</div>':'<div class="note ok">已是最新版本 '+esc(d.latest)+'</div>';}
 
