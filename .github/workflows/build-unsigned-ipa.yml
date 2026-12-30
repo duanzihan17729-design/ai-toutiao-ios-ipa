@@ -84,6 +84,12 @@ jobs:
 
           test -d "$ICON_DIR"
 
+          # Capacitor 8 的 ios-spm-template 自带 AppIcon-512@2x.png；不先清掉会让「18 个 PNG」数量校验变成 19 而失败。
+
+          ls -1 "$ICON_DIR"
+
+          rm -f "$ICON_DIR"/*.png
+
           cat ../ios-assets/icons.b64.1 ../ios-assets/icons.b64.2 ../ios-assets/icons.b64.3 ../ios-assets/icons.b64.4 > /tmp/aitoutiao-icons.b64
 
           openssl base64 -d -A -in /tmp/aitoutiao-icons.b64 -out /tmp/aitoutiao-icons.zip
@@ -91,6 +97,8 @@ jobs:
           unzip -q -o /tmp/aitoutiao-icons.zip -d "$ICON_DIR"
 
           test -f "$ICON_DIR/AppIcon-1024.png"
+
+          echo "注入后 PNG 数量: $(ls "$ICON_DIR"/*.png | wc -l | tr -d ' ')"
 
           test "$(ls "$ICON_DIR"/*.png | wc -l | tr -d ' ')" = "18"
 
