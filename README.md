@@ -34,6 +34,8 @@
 
 │   └── www/index.html                        ← 已由本地 build_apk_web.py 生成，随仓库提交
 
+├── ios-assets/AppIcon.appiconset/            ← 品牌 LOGO 图标集（Contents.json + 18 个 PNG）
+
 └── README.md
 
 ```
@@ -44,9 +46,9 @@
 
 
 
-2. Actions → 「构建未签名 IPA」→ Run workflow，填版本号（与 `ai-toutiao-app/version.json` 一致，默认 `1.0.3`）。
+2. Actions → 「构建未签名 IPA」→ Run workflow，填版本号（与 `ai-toutiao-app/version.json` 一致，默认 `1.0.4`）。
 
-3. 约 10–20 分钟后在 Artifacts 下载 `AI头条-未签名-1.0.3.ipa`，记录 shasum -a 256 值。
+3. 约 10–20 分钟后在 Artifacts 下载 `AI头条-未签名-1.0.4.ipa`，记录 shasum -a 256 值。
 
 4. 把 IPA + 安装说明书 + 校验值发给客户。**不代购、不内置任何第三方证书/描述文件。**
 
@@ -87,6 +89,20 @@
 | B. 自备 P12 全能签证书（客户自行购买） | 否 | 客户自付 | 证书到期/被吊销 | 违反 Apple 协议 2.1/2.6/7.3/7.6，风险自担 |
 
 | C. TestFlight（供给方自有 Apple Developer Program） | 是 | ¥688/年 | 90 天/构建 | 官方合规，需 Beta 审核 |
+
+
+
+### 2026-12-30 16:55 品牌图标统一（v1.0.4）
+
+用户要求「安装到手机的所有 APP 显示的 ICON 都必须是品牌 LOGO」。口径取 v1.12 设计稿最终定稿：
+
+品牌红 `#E82127` 圆角方 `rx=6` + 白色斜体「AI」（1:1）。由 `build_brand_icons.py` 幂等生成
+
+`ios-assets/AppIcon.appiconset/`（18 个 iPhone/iPad 尺寸，无 alpha，iOS 由系统裁圆角）与
+
+Android 全密度 mipmap / adaptive icon / splash。workflow 在 `npx cap sync ios` 后注入图标目录再编译，
+
+故 IPA 桌面图标与 Android APK 一致，均为品牌 LOGO。
 
 
 
