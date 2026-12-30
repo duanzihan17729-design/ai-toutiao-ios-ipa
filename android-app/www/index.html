@@ -1,0 +1,231 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<title>AI头条</title><style>
+
+:root{--red:#E82127;--blk:#111316;--gray:#6E737A;--line:#E3E5E8;--bg:#F4F5F6;--soft:#F7F8F9;--white:#fff}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+body{margin:0;background:var(--bg);color:var(--blk);font:14px/1.75 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;padding-bottom:70px}
+
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+.app{max-width:720px;margin:0 auto;padding:0 12px}
+
+.hero{background:var(--blk);color:#fff;border-top:4px solid var(--red);border-radius:0 0 3px 3px;padding:12px 14px;display:flex;align-items:center;gap:9px;position:sticky;top:0;z-index:10}
+
+.logo{height:26px;padding:0 8px;border-radius:3px;background:var(--red);color:#fff;display:grid;place-items:center;font-style:italic;font-weight:800;letter-spacing:-.04em}
+
+.brandmark{font-size:16px;font-weight:800;letter-spacing:-.02em}
+
+.hero .sp{margin-left:auto;font-size:11px;opacity:.6}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:10px 0}
+
+.tabs{display:flex;gap:6px;overflow:auto;padding:10px 0 2px}
+
+.tabs button{padding:5px 12px;border-radius:3px;font-size:12px;color:var(--gray);white-space:nowrap;min-height:32px}
+
+.tabs button.on{background:var(--blk);color:#fff}
+
+.carousel{background:var(--blk);color:#fff;border-top:3px solid var(--red);border-radius:3px;padding:20px 18px;min-height:116px;position:relative}
+
+.carousel .tag{background:rgba(232,33,39,.9);color:#fff;border-radius:2px;padding:1px 7px;font-size:11px;font-weight:700}
+
+.carousel b{display:block;font-size:16px;margin:9px 0 4px}
+
+.dots{display:flex;gap:5px;margin-top:12px}.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}.dots i.on{background:#fff}
+
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.tag{display:inline-block;border-radius:2px;padding:1px 7px;font-size:11px;font-weight:600;background:var(--soft);color:var(--gray)}
+
+.tiny{font-size:11px;color:var(--gray)}
+
+.metric{font-size:20px;font-weight:700;color:var(--red)}
+
+.sec{font-size:16px;font-weight:700;margin:16px 0 6px}
+
+.btn{border:1px solid var(--line);border-radius:3px;padding:7px 12px;font-size:12px;background:#fff;min-height:36px}
+
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+
+.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--gray)}
+
+.field input{border:1px solid var(--line);border-radius:3px;padding:9px 11px;font-size:14px;background:#fff}
+
+.note{background:var(--soft);border-left:3px solid var(--red);border-radius:3px;padding:10px 12px;font-size:12px;color:var(--gray);margin:10px 0}
+
+.note.ok{background:#EAF6EF;border-left-color:#1A7F4B;color:#1A7F4B}.note.err{background:#FDECEA;border-left-color:var(--red);color:var(--red)}
+
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+
+.bottomnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;font-size:10px;color:var(--gray);min-height:52px}
+
+.bottomnav button.on{color:var(--red);font-weight:700}
+
+.vercorner{position:fixed;right:8px;bottom:60px;z-index:30;font:10px/1.4 Consolas,monospace;color:var(--gray);background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:3px;padding:3px 7px;pointer-events:none}
+
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:12px}.kv b{color:var(--gray);font-weight:600}
+
+.vplayer{margin:10px 0;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#111316}
+
+.vplayer .h{display:flex;align-items:center;gap:7px;padding:7px 11px;color:#fff;font-size:11px;border-top:3px solid var(--red)}
+
+.vplayer video{display:block;width:100%;max-height:300px;background:#000}
+
+.vplayer .fb{min-height:104px;display:grid;place-items:center;gap:6px;padding:12px;text-align:center;background:#000;color:#fff;font-size:12px}
+
+.vplayer .ft{padding:6px 11px;font-size:10px;color:var(--gray);background:var(--soft);line-height:1.6}
+
+.hide{display:none!important}
+
+</style></head><body>
+
+<div class="app">
+
+ <div class="hero"><span class="logo">AI</span><span class="brandmark">AI头条</span><span class="sp">AI 资讯 · 变现案例</span></div>
+
+ <div id="v-home">
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="carousel" id="carousel"></div>
+
+  <div class="hd"><b class="sec" style="margin:12px 0 4px">AI变现榜单与资讯</b><button class="btn" onclick="loadFeed()">刷新</button></div>
+
+  <div id="list"></div>
+
+ </div>
+
+ <div id="v-search" class="hide"><div class="card"><div class="field"><label>搜索</label><input id="q" placeholder="输入关键词" oninput="doSearch()"></div></div><div id="sres"></div></div>
+
+ <div id="v-me" class="hide"><div class="card"><b>我的</b><div class="tiny">本地离线包：收藏与浏览历史存于本机 localStorage。</div></div>
+
+  <div class="card"><div class="kv"><b>版本</b><span>v1.0.2 (2026.12.30.1)</span><b>数据来源</b><span id="srcmode">内置离线数据</span></div></div></div>
+
+ <div id="v-set" class="hide">
+
+  <div class="card"><b>设置</b><div class="kv" style="margin-top:10px"><b>版本号</b><span>v1.0.2 (2026.12.30.1)</span>
+
+   <b>APP 备案号</b><span>待办理（应用内显著位置标明）</span><b>版权证书号</b><span>待办理</span>
+
+   <b>评论功能</b><span>合规关闭（安全评估前置）</span></div></div>
+
+  <div class="card"><b>检查更新（在线更新）</b><div class="field"><label>服务端地址（可选，留空则离线使用）</label>
+
+   <input id="server" placeholder="如 http://192.168.1.10:3000" onchange="saveServer()"></div>
+
+   <button class="btn primary" onclick="checkUpdate()">检查更新</button><div id="upmsg" style="margin-top:10px"></div></div>
+
+  <div class="card"><b>关于AI头条</b><p class="tiny" style="line-height:1.9">AI头条是 AI 变现案例与工具信息聚合应用。内容由 AI 采集编排，按平台规则显著标注；受限平台显式标注「主站直连受限」，不与直连数据混用。<br><br><b>用户协议与隐私政策</b>：本地仅保存必要的收藏、浏览与搜索历史，不采集通讯录、位置、生物特征等敏感权限，不向第三方出售个人信息；联网模式下数据存放于您自行部署的服务端。AI 生成合成内容已在条目中标注口径与抓取时间。</p>
+
+   <div class="tiny">v1.0.2 (2026.12.30.1) · stable</div></div>
+
+ </div>
+
+</div>
+
+<nav class="bottomnav"><button class="on" data-v="home" onclick="go('home')">首页</button><button data-v="search" onclick="go('search')">搜索</button>
+
+ <button data-v="me" onclick="go('me')">我的</button><button data-v="set" onclick="go('set')">设置</button></nav>
+
+<div class="vercorner">v1.0.2 (2026.12.30.1)</div>
+
+<script>
+
+const SEED=[{"id": "c1", "type": "case", "title": "Kolbo.AI 月流水 $104K", "platform": "Indie Hackers", "metric": "$104K/月", "caliber": "流水（自述）", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "AI 生成儿童绘本，订阅制变现，独立开发者单人运营。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Indie Hackers", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c2", "type": "case", "title": "Bazzly 月收入 $73K", "platform": "Indie Hackers", "metric": "$73K/月", "caliber": "MRR（自述）", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "面向中小商家的 AI 客服与评价回复工具。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Indie Hackers", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c3", "type": "case", "title": "Outbid 累计 $270K", "platform": "Product Hunt", "metric": "$270K", "caliber": "累计流水", "ts": "2026-12-28 07:00", "tag": "AI变现", "excerpt": "AI 招投标文书辅助，上线三个月数据。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c4", "type": "case", "title": "Google Flow Agent 领跑 12/26 日榜", "platform": "Product Hunt", "metric": "149 票 / 225 评论", "caliber": "当日榜首", "ts": "2026-12-26 21:00", "tag": "模型产品", "excerpt": "Product Hunt 当日榜首，评论 225 条。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "Product Hunt", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c5", "type": "case", "title": "Horizon +1,295 Star", "platform": "GitHub Trending", "metric": "+1,295 ★", "caliber": "当日增量", "ts": "2026-12-28 07:00", "tag": "开源", "excerpt": "开源 AI Agent 编排框架，当日 Star 增量居前。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "GitHub Trending", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "c6", "type": "case", "title": "《漂亮的恶意》270 万元", "platform": "国内案例", "metric": "270 万元", "caliber": "流水（自述）", "ts": "2026-12-28 21:00", "tag": "出海", "excerpt": "AI 短剧出海案例；同时需给出投流占比与亏损样本等反面数据。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "国内案例", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}, {"id": "n1", "type": "news", "title": "AI 资讯聚合与内容标注规范落地", "platform": "AI头条编辑部", "metric": "", "caliber": "", "ts": "2026-12-30 08:00", "tag": "公告", "excerpt": "本版本内容由 AI 采集编排，按平台规则显著标注；受限平台显式标注「主站直连受限」，不与直连数据混用。", "source": "", "status": "online", "video": {"src": "", "poster": "", "platform": "AI头条编辑部", "resolution": "480p", "duration": "", "license": "待授权", "source": "", "ts": "", "caliber": "低分辨率版待接入（人工审核授权后由管理版填入直链）"}}], V='v1.0.2 (2026.12.30.1)', CH=['推荐','AI变现','出海','开源','公告'];
+
+let tab='推荐', ci=0, items=SEED.slice();
+
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function go(v){['home','search','me','set'].forEach(x=>document.getElementById('v-'+x).classList.toggle('hide',x!==v));
+
+ document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));}
+
+function renderTabs(){document.getElementById('tabs').innerHTML=CH.map(c=>'<button class="'+(tab===c?'on':'')+'" onclick="setTab(\''+c+'\')">'+c+'</button>').join('');}
+
+function setTab(c){tab=c;renderTabs();render();}
+
+function hot(){return items.filter(i=>i.type!=='news').slice(0,5);}
+
+function renderCarousel(){const h=hot();if(!h.length)return;const i=h[ci%h.length];
+
+ document.getElementById('carousel').innerHTML='<span class="tag">今日热点轮播</span><b>'+esc(i.title)+'</b>'+
+
+  '<div style="font-size:12px;opacity:.8">'+esc(i.platform)+' · '+esc(i.metric)+' · '+esc(i.caliber)+' · 抓取 '+esc(i.ts)+'</div>'+
+
+  '<div class="dots">'+h.map((_,k)=>'<i class="'+(k===ci%h.length?'on':'')+'"></i>').join('')+'</div>';}
+
+function render(){renderCarousel();const l=tab==='推荐'?items:items.filter(i=>(i.tag||'').includes(tab)||i.tag===tab);
+
+ document.getElementById('list').innerHTML=l.length?l.map(i=>'<div class="card"><div class="hd"><span class="tag">'+esc(i.tag)+'</span><span class="tiny">'+esc(i.ts)+'</span></div>'+
+
+  '<h4 style="margin:2px 0 4px;font-size:14px">'+esc(i.title)+'</h4><div class="tiny">'+esc(i.excerpt)+'</div>'+
+
+  '<div style="margin-top:8px"><span class="metric">'+esc(i.metric)+'</span> <span class="tiny">'+esc(i.platform)+' · '+esc(i.caliber)+'</span></div>'+
+
+  (i.source?'<div style="margin-top:8px"><a class="btn" href="'+esc(i.source)+'" target="_blank" rel="noopener">原文直达</a></div>':'')+
+
+  vplayer(i)+'</div>').join('')
+
+  :'<div class="note">当前频道暂无内容。</div>';}
+
+function vplayer(i){const v=i.video;if(!v)return '';
+
+ const on=!!(v.src&&v.license!=='待授权');
+
+ return '<div class="vplayer"><div class="h"><b>视频 · 低分辨率版</b><span class="tag">'+esc(v.resolution||'480p')+'</span>'+
+
+  (v.platform?'<span class="tiny" style="color:#bbb">'+esc(v.platform)+'</span>':'')+'</div>'+
+
+  (on?'<video controls playsinline preload="none" '+(v.poster?'poster="'+esc(v.poster)+'"':'')+'><source src="'+esc(v.src)+'" type="video/mp4"></video>':
+
+   '<div class="fb">'+(v.poster?'<img src="'+esc(v.poster)+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.3">':'')+
+
+   '<div style="position:relative">低分辨率视频待接入（需人工审核授权）</div>'+
+
+   (v.source?'<a class="btn" style="position:relative" href="'+esc(v.source)+'" target="_blank" rel="noopener">到原文观看</a>':'')+'</div>')+
+
+  '<div class="ft">口径：'+esc(v.caliber||'低分辨率版')+' · 授权：'+esc(v.license||'待授权')+' · 版权归原作者及原平台所有，仅作资讯聚合展示</div></div>';}
+
+function doSearch(){const k=(document.getElementById('q').value||'').trim().toLowerCase();
+
+ const r=items.filter(i=>[i.title,i.excerpt,i.tag,i.platform].join(' ').toLowerCase().includes(k));
+
+ document.getElementById('sres').innerHTML=k?('<div class="tiny" style="margin:0 4px 8px">「'+esc(k)+'」'+r.length+' 条结果</div>'+
+
+  (r.length?r.map(i=>'<div class="card"><b style="font-size:14px">'+esc(i.title)+'</b><div class="tiny">'+esc(i.platform)+' · '+esc(i.tag)+'</div></div>').join(''):'<div class="note">无结果</div>')):'';}
+
+function server(){return (localStorage.getItem('ai_server')||'').replace(/\/$/,'');}
+
+function saveServer(){localStorage.setItem('ai_server',(document.getElementById('server').value||'').trim());loadFeed();}
+
+async function loadFeed(){const s=server();if(!s){items=SEED.slice();document.getElementById('srcmode').textContent='内置离线数据';render();return;}
+
+ try{const r=await fetch(s+'/api/feed');const d=await r.json();if(d.items&&d.items.length){items=d.items;
+
+  document.getElementById('srcmode').textContent='服务端 '+s;render();}}catch(e){document.getElementById('srcmode').textContent='服务端不可达，已回退离线数据';}}
+
+async function checkUpdate(){const s=server(),o=document.getElementById('upmsg');
+
+ if(!s){o.innerHTML='<div class="note">离线包：未配置服务端，跳过在线检查。当前 '+V+'</div>';return;}
+
+ o.innerHTML='<div class="note">检查中…</div>';
+
+ try{const r=await fetch(s+'/api/update/check?current=1.0.2');const d=await r.json();
+
+  o.innerHTML=d.hasUpdate?'<div class="note err">发现新版本 '+esc(d.latest)+'，请到官网下载更新包。</div>':'<div class="note ok">已是最新版本 '+esc(d.latest)+'</div>';}
+
+ catch(e){o.innerHTML='<div class="note err">无法连接更新服务，请检查服务端地址。</div>';}}
+
+document.getElementById('server').value=localStorage.getItem('ai_server')||'';
+
+renderTabs();render();loadFeed();
+
+setInterval(()=>{if(hot().length){ci=(ci+1)%hot().length;renderCarousel();}},4200);
+
+</script></body></html>
