@@ -1,50 +1,104 @@
 name: 构建未签名 IPA（供客户自签安装）
+
 # 无苹果电脑方案：GitHub Actions macOS runner 提供 Xcode，公开仓库免费额度。
+
 # 产物为「未签名 IPA」，客户拿到后用自己的 Apple ID 或自备 P12 证书自签安装。
+
 on:
+
   workflow_dispatch:
+
     inputs:
+
       version:
+
         description: '版本号（与 version.json 对齐）'
+
         required: false
-        default: '1.0.2'
+
+        default: '1.0.3'
+
 jobs:
+
   build:
-    runs-on: macos-15
+
+    # 2026-12-30 16:30：首个 run 因 macOS arm64 容量未拿到 runner 失败，
+
+    # 改用 Intel 标准 runner 标签避开提示中的 arm64 队列（公开仓库仍免费）。
+
+    runs-on: macos-15-intel
+
     timeout-minutes: 45
+
     # Capacitor 工程在 android-app/ 子目录（package.json / package-lock.json / www / capacitor.config.json 都在这里）。
+
     # 所有 run 步骤默认在该目录执行，避免根目录无 package.json 导致 npm ci 直接失败。
+
     defaults:
+
       run:
+
         working-directory: android-app
+
     steps:
+
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
+
         with: { node-version: '22' }
+
       - name: 校验离线前端已随仓库提交
+
         run: test -f www/index.html && echo "www/index.html OK（本地 build_apk_web.py 生成后提交）"
+
       - name: 安装依赖
+
         run: npm ci --no-audit --no-fund
+
       - name: 加入 iOS 平台并同步 www
+
         run: |
+
           npm i @capacitor/ios@8.7.2 --save
+
           npx cap add ios
+
           npx cap sync ios
+
       - name: 编译未签名 IPA（不签名，避免任何证书前置）
+
         working-directory: android-app/ios/App
+
         run: |
+
           xcodebuild -workspace App.xcworkspace -scheme App \
+
             -configuration Release -sdk iphoneos \
+
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+
             CODE_SIGNING_REQUIRED=NO clean build
+
           mkdir -p Payload
+
           cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+
           zip -qry "AI头条-未签名-${{ inputs.version }}.ipa" Payload
+
       - name: 上传产物
+
         uses: actions/upload-artifact@v4
+
         with:
+
           name: AI头条-未签名-IPA
+
           path: android-app/ios/App/AI头条-未签名-*.ipa
+
           retention-days: 30
+
       - name: 校验值
+
         run: shasum -a 256 ios/App/AI头条-未签名-*.ipa
+
