@@ -170,6 +170,22 @@ derivedDataPath / 免签名 / Payload 打包）不变。
 
 
 
+### 2026-12-30 18:34 自动签名残留导致 exit 65（run #8）
+
+`run #52731300086` 立即拿到 runner、编译 2m26s，SPM 依赖解析成功（`capacitor-swift-pm` 8.7.2 已拉取），
+
+但 `** BUILD FAILED **` + `Signing for "App" requires a development team`（exit 65）。
+
+核查模板 `project.pbxproj` 为 `CODE_SIGN_STYLE = Automatic;` 且无 `DEVELOPMENT_TEAM`，
+
+Xcode 在 `GatherProvisioningInputs` 阶段仍要团队，单靠 `CODE_SIGNING_ALLOWED=NO` 不够。
+
+故命令行追加 `CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="" PROVISIONING_PROFILE_SPECIFIER=""`
+
+（命令行 build setting 覆盖工程设置），保留 `CODE_SIGNING_ALLOWED=NO / CODE_SIGNING_REQUIRED=NO`。
+
+
+
 ## 版本契约
 
 IPA 内前端由 `build_apk_web.py` 生成，版本号与 `ai-toutiao-app/version.json` 同源；
