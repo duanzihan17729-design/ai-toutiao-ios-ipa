@@ -116,7 +116,9 @@ jobs:
 
             -configuration Release -sdk iphoneos \
 
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            -derivedDataPath build CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY="" \
+
+            PROVISIONING_PROFILE_SPECIFIER="" CODE_SIGNING_ALLOWED=NO \
 
             CODE_SIGNING_REQUIRED=NO clean build
 
