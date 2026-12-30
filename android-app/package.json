@@ -1,0 +1,25 @@
+{
+
+  "name": "ai-toutiao-android",
+
+  "version": "1.0.0",
+
+  "private": true,
+
+  "description": "AI头条 Android 客户端（Capacitor 自包含离线包）",
+
+  "dependencies": {
+
+    "@capacitor/core": "8.7.2",
+
+    "@capacitor/android": "8.7.2"
+
+  },
+
+  "devDependencies": {
+
+    "@capacitor/cli": "8.7.2"
+
+  }
+
+}
